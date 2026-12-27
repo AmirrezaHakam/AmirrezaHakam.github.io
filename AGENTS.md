@@ -4,16 +4,16 @@ You are working in a spec-driven repository. These instructions are the shared s
 
 ## Commands (Ground Truth)
 
-These commands are the ground truth for verification. Run them; do not guess results. Replace every `<REPLACE: ...>` placeholder before the first task.
-
-Copy the matching preset block from `presets/` into this file when initializing a repo.
+These commands are the ground truth for verification. Run them; do not guess results.
 
 | Check | Command |
 | --- | --- |
-| Lint | `<REPLACE: lint command, e.g. npm run lint>` |
-| Typecheck | `<REPLACE: typecheck command, e.g. npm run typecheck>` |
-| Test | `<REPLACE: fast test command, e.g. npm test>` |
-| Build | `<REPLACE: build command, e.g. npm run build>` |
+| Lint | `npm run lint` |
+| Typecheck | `npx tsc --noEmit` |
+| Lint/Typecheck | `npm run lint && npx tsc --noEmit` |
+| Test | `npm test` |
+| Build | `npm run build` |
+| E2E | `npx playwright test` |
 
 - Run the narrowest relevant check while iterating, then all applicable checks before declaring done.
 - If a command is not configured yet, say so explicitly; never invent a passing result.
@@ -35,6 +35,11 @@ Copy the matching preset block from `presets/` into this file when initializing 
 - **No silent failures.** Do not add bare `except`, `except: pass`, swallowed errors, or empty `catch {}` blocks. Handle, log with context, or re-raise. Never hide failures with fake fallback data.
 - **No drive-by changes.** Do not refactor unrelated code, reformat untouched files, or add dependencies without approval.
 - **No secrets or bypasses.** Never commit credentials, disable checks, or use `--no-verify` to get past a failure.
+- **No client secret leaks & pre-deploy checks.** Never expose server secrets or payment keys in client components; inspect `git diff --stat` and pass the Playwright smoke check before deploying.
+
+## Review Focus
+
+Auth/payment flows, DB writes, and mobile-first layout regressions.
 
 ## Done-When Checklist
 

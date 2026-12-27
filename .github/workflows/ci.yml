@@ -17,8 +17,32 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Verify (placeholder)
-        # TODO: Replace with setup plus the lint, typecheck, test, and build
-        # commands recorded in AGENTS.md.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Skip notice (pre-scaffold)
+        if: hashFiles('package.json') == ''
+        run: echo "No package.json yet; skipping Next.js verify steps until app is scaffolded."
+
+      - name: Install dependencies
+        if: hashFiles('package.json') != ''
         run: |
-          echo "TODO: replace this placeholder with lint, typecheck, and test commands."
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Lint and typecheck
+        if: hashFiles('package.json') != ''
+        run: npm run lint && npx tsc --noEmit
+
+      - name: Test
+        if: hashFiles('package.json') != ''
+        run: npm test
+
+      - name: Build
+        if: hashFiles('package.json') != ''
+        run: npm run build
