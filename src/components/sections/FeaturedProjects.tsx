@@ -31,13 +31,13 @@ export function FeaturedProjects({ locale, projects }: FeaturedProjectsProps) {
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <p className="min-w-0 truncate text-xs font-semibold text-accent-primary">
+                <p className="min-w-0 truncate text-xs font-semibold text-text-muted">
                   {project.category}
                 </p>
                 <span
                   dir="ltr"
                   aria-hidden="true"
-                  className="shrink-0 font-mono text-xs text-text-secondary"
+                  className="shrink-0 font-mono text-xs text-text-muted"
                 >
                   0{index + 1}
                 </span>
@@ -47,7 +47,7 @@ export function FeaturedProjects({ locale, projects }: FeaturedProjectsProps) {
                 {project.title}
               </h3>
 
-              <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-text-secondary">
+              <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-text-muted">
                 {project.summary}
               </p>
 
@@ -87,7 +87,7 @@ export function FeaturedProjects({ locale, projects }: FeaturedProjectsProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent-primary transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-text-primary transition-colors hover:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     <GitHubIcon className="h-4 w-4 shrink-0" />
                     <span>{projects.viewSourceLabel}</span>

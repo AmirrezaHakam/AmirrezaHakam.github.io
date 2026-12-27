@@ -43,7 +43,7 @@ export function Navbar({ locale, nav, onToggleLocale }: NavbarProps) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-60 focus:rounded-md focus:bg-accent-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-text-primary"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-60 focus:rounded-md focus:border focus:border-accent-primary focus:bg-surface-active focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       >
         {chrome.skipToContent}
       </a>
@@ -97,7 +97,7 @@ export function Navbar({ locale, nav, onToggleLocale }: NavbarProps) {
                 className={
                   locale === "en"
                     ? "font-semibold text-text-primary"
-                    : "text-text-secondary"
+                    : "text-text-muted"
                 }
               >
                 EN
@@ -109,7 +109,7 @@ export function Navbar({ locale, nav, onToggleLocale }: NavbarProps) {
                 className={
                   locale === "fa"
                     ? "font-semibold text-text-primary"
-                    : "text-text-secondary"
+                    : "text-text-muted"
                 }
               >
                 فارسی
@@ -156,7 +156,7 @@ export function Navbar({ locale, nav, onToggleLocale }: NavbarProps) {
                 <a
                   href="#top"
                   onClick={() => closeMobileMenu(false)}
-                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary"
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                   {chrome.homeNav}
                 </a>
@@ -166,7 +166,7 @@ export function Navbar({ locale, nav, onToggleLocale }: NavbarProps) {
                   <a
                     href={item.href}
                     onClick={() => closeMobileMenu(false)}
-                    className="block rounded-md px-3 py-2.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary"
+                    className="block rounded-md px-3 py-2.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     {item.label}
                   </a>
@@ -179,7 +179,7 @@ export function Navbar({ locale, nav, onToggleLocale }: NavbarProps) {
                 href={nav.downloadCv.href}
                 download
                 onClick={() => closeMobileMenu(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border-strong/65 bg-surface px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-hover"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border-strong/65 bg-surface px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <DownloadIcon className="h-4 w-4 shrink-0" />
                 <span>{nav.downloadCv.label}</span>

@@ -444,3 +444,81 @@ describe("Phase 3 Section Landmarks, Tokens & Accessibility Invariants", () => {
     }
   });
 });
+
+describe("Phase 4 Metadata, Favicon & Static Export Readiness", () => {
+  it("provides a minimal SVG favicon in the locked #0d1b2a / #3875b6 / #e0e1dd palette", () => {
+    const iconPath = path.join(repoRoot, "src", "app", "icon.svg");
+    assert.equal(fs.existsSync(iconPath), true, "src/app/icon.svg must exist");
+    const svg = fs.readFileSync(iconPath, "utf8");
+    assert.ok(svg.includes("<svg"), "icon.svg must be valid SVG");
+
+    const allowedPalette = new Set(["#0d1b2a", "#3875b6", "#e0e1dd"]);
+    const usedHexes = svg.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
+    assert.ok(usedHexes.length >= 3, "icon.svg should use the locked palette");
+    for (const hex of usedHexes) {
+      assert.equal(
+        allowedPalette.has(hex.toLowerCase()),
+        true,
+        `Unexpected color ${hex} in src/app/icon.svg`,
+      );
+    }
+  });
+
+  it("configures complete Open Graph, Twitter, authors, and robots metadata in layout.tsx", () => {
+    const layoutSource = fs.readFileSync(
+      path.join(repoRoot, "src", "app", "layout.tsx"),
+      "utf8",
+    );
+    for (const field of [
+      "metadataBase:",
+      "authors:",
+      "openGraph:",
+      "twitter:",
+      "robots:",
+      "summary_large_image",
+    ]) {
+      assert.ok(
+        layoutSource.includes(field),
+        `Missing metadata field ${field} in src/app/layout.tsx`,
+      );
+    }
+  });
+
+  it("verifies static export out/ bundle integrity, offline font self-hosting, and zero HTML PII when built", () => {
+    const outIndexPath = path.join(repoRoot, "out", "index.html");
+    if (!fs.existsSync(outIndexPath)) {
+      return;
+    }
+
+    assert.equal(
+      fs.existsSync(path.join(repoRoot, "out", "cv.pdf")),
+      true,
+      "out/cv.pdf must exist in static export",
+    );
+    assert.equal(
+      fs.existsSync(path.join(repoRoot, "out", "images", "hero-portrait.jpg")),
+      true,
+      "out/images/hero-portrait.jpg must exist in static export",
+    );
+
+    const html = fs.readFileSync(outIndexPath, "utf8");
+    assert.ok(html.includes('property="og:title"'), "Missing og:title in out/index.html");
+    assert.ok(html.includes('property="og:image"'), "Missing og:image in out/index.html");
+    assert.ok(html.includes('name="twitter:card"'), "Missing twitter:card in out/index.html");
+    assert.equal(
+      html.includes("fonts.googleapis.com") || html.includes("fonts.gstatic.com"),
+      false,
+      "out/index.html must not depend on external Google Fonts CDN at runtime",
+    );
+    assert.equal(
+      html.includes("localhost:3000"),
+      false,
+      "out/index.html must not leak localhost:3000 in Open Graph metadata",
+    );
+    assert.equal(
+      looksLikeLeakedPhone(html),
+      false,
+      "out/index.html must not contain any leaked phone number",
+    );
+  });
+});

@@ -29,7 +29,7 @@ export function ContactSection({
       className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 lg:py-20"
     >
       <div className="rounded-lg border border-border-subtle/55 bg-surface p-6 text-start sm:p-10">
-        <p className="text-xs font-semibold tracking-wide text-accent-primary">
+        <p className="text-xs font-semibold tracking-wide text-text-muted">
           {contact.heading}
         </p>
 
@@ -40,7 +40,7 @@ export function ContactSection({
           {chrome.contactBannerTitle}
         </h2>
 
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted sm:text-base">
           {contact.subtitle}
         </p>
 
@@ -64,7 +64,7 @@ export function ContactSection({
         <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-border-subtle/35 pt-6 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={contact.emailHref}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent-primary px-6 text-sm font-semibold text-text-primary transition-colors hover:bg-prussian-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-accent-primary bg-surface-active px-6 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <MailIcon className="h-4 w-4 shrink-0" />
             <span>{primaryCtaLabel}</span>

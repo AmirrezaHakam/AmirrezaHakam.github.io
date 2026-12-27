@@ -120,7 +120,14 @@ export function LocaleProvider({ children }: { readonly children: ReactNode }) {
     if (document.title !== content.meta.title) {
       document.title = content.meta.title;
     }
-  }, [locale, direction, content.meta.title]);
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (
+      descriptionMeta &&
+      descriptionMeta.getAttribute("content") !== content.meta.description
+    ) {
+      descriptionMeta.setAttribute("content", content.meta.description);
+    }
+  }, [locale, direction, content.meta.title, content.meta.description]);
 
   const value = useMemo<LocaleContextValue>(
     () => ({

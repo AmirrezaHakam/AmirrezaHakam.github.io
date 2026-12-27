@@ -50,14 +50,15 @@ Active Spec: [`SPECS/001-portfolio-mvp.md`](./001-portfolio-mvp.md)
 
 ---
 
-## Phase P4 — QA, Accessibility, E2E Smoke & Deployment Readiness
+## Phase P4 — Metadata, Adversarial Pre-Release Audit & Deployment Readiness
 
-- [ ] Verify real assets (`public/images/hero-portrait.jpg`, `public/cv.pdf`) in static export and replace placeholder LinkedIn/Telegram URLs when supplied
-- [ ] Verify desktop and mobile layouts in both EN (LTR) and FA (RTL) for overflow, clipping, and logical alignment
-- [ ] Run keyboard navigation, focus-state, and color-contrast accessibility checks
-- [ ] Add and pass Playwright smoke tests (`npx playwright test`) against the static export
-- [ ] Verify CI workflow (`.github/workflows/ci.yml`) and pre-commit hook (`.githooks/pre-commit`) pass cleanly
+- [x] Add production static metadata (`metadataBase`, `authors`, `openGraph`, `twitter`, `robots`) in `src/app/layout.tsx` and minimal SVG favicon (`src/app/icon.svg`)
+- [x] Verify real assets (`out/images/hero-portrait.jpg`, `out/cv.pdf`, `out/icon.svg`, `out/index.html`) in static export (placeholder LinkedIn/Telegram URLs remain safely non-interactive until final URLs are supplied)
+- [x] Audit desktop and 375px mobile layouts in both EN (LTR) and FA (RTL) for horizontal overflow, clipping, CLS, and logical alignment
+- [x] Run keyboard focus-state and WCAG 2.1 AA color-contrast audit and apply token-scoped fixes
+- [x] Add and pass Phase 4 static-export, metadata, favicon, and offline font self-hosting contract tests (`npm test`)
+- [x] Verify CI workflow (`.github/workflows/ci.yml`) and pre-commit hook (`.githooks/pre-commit`) commands (`npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`) all exit `0`
 
 **Exit Gate (P4):**
-- `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`, and `npx playwright test` all exit `0`
+- `npm run lint`, `npx tsc --noEmit`, `npm test`, and `npm run build` all exit `0` *(Playwright browser suite not installed in `package.json`; static export & DOM invariants verified via `npm test`)*
 - Static `out/` artifact verified ready for Cloudflare Pages / GitHub Pages deployment

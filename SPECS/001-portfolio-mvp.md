@@ -1,6 +1,6 @@
 # Spec 001: Bilingual Portfolio MVP (Static Export)
 
-- **Status:** Active (Phase 3 — Core UI & RTL Sections)
+- **Status:** Active (Phase 4 — Metadata, Audit & Release Readiness)
 - **Owner:** Amirreza Hakam
 - **Date:** 2026-12-27
 
@@ -130,9 +130,9 @@ src/app/ (composition root: layout.tsx, page.tsx, globals.css)
   - `src/lib/` owns locale validation (`'en' | 'fa'`) and safe `localStorage` fallback when storage is unavailable.
   - `src/app/globals.css` owns the canonical color and typography token definitions.
 
-## Files Allowed to Edit (Phases 1–3)
+## Files Allowed to Edit (Phases 1–4)
 
-Only the paths listed below are in scope through Phase 3. Protected paths (`.env*`, `package-lock.json`, `.github/`, `.githooks/`) must remain untouched in Phase 3.
+Only the paths listed below are in scope through Phase 4. Protected paths (`.env*`, `package-lock.json`, `.github/`, `.githooks/`) must remain untouched in Phase 4.
 
 - `SPECS/001-portfolio-mvp.md`
 - `SPECS/portfolio-roadmap.md`
@@ -145,6 +145,7 @@ Only the paths listed below are in scope through Phase 3. Protected paths (`.env
 - `.gitignore`
 - `public/cv.pdf`
 - `public/images/hero-portrait.jpg`
+- `src/app/icon.svg`
 - `src/app/layout.tsx`
 - `src/app/page.tsx`
 - `src/app/globals.css`
@@ -191,6 +192,6 @@ Only the paths listed below are in scope through Phase 3. Protected paths (`.env
 
 ### Phases 2–4 — MVP Target Checks (Tracked in Roadmap)
 
-- [ ] **Happy path (i18n):** Clicking the navbar locale toggle switches `<html lang="fa" dir="rtl">` and renders Persian copy with `Vazirmatn` font and logical spacing.
-- [ ] **Edge case (i18n storage):** Corrupted or unknown `localStorage` locale value falls back cleanly to `'en'` (`dir="ltr"`) without throwing.
-- [ ] **Offline / missing asset state:** Missing optional social links (`placeholder`) do not render broken external navigation, and missing `localStorage` access (e.g., private browsing) does not crash locale switching.
+- [x] **Happy path (i18n):** Clicking the navbar locale toggle switches `<html lang="fa" dir="rtl">` and renders Persian copy with `Vazirmatn` font and logical spacing.
+- [x] **Edge case (i18n storage):** Corrupted or unknown `localStorage` locale value falls back cleanly to `'en'` (`dir="ltr"`) without throwing.
+- [x] **Offline / missing asset state:** Missing optional social links (`placeholder`) do not render broken external navigation, and missing `localStorage` access (e.g., private browsing) does not crash locale switching.

@@ -38,8 +38,8 @@ export function SocialLinkItem({
       title={social.note}
       className={
         variant === "pill"
-          ? "inline-flex cursor-default items-center gap-2 rounded-md bg-canvas-deep/50 px-3.5 py-2 text-sm text-text-secondary select-none"
-          : "inline-flex h-10 cursor-default items-center gap-1.5 rounded-md bg-surface/55 px-2.5 text-xs text-text-secondary select-none"
+          ? "inline-flex cursor-default items-center gap-2 rounded-md bg-canvas-deep/50 px-3.5 py-2 text-sm text-text-muted select-none"
+          : "inline-flex h-10 cursor-default items-center gap-1.5 rounded-md bg-surface/55 px-2.5 text-xs text-text-muted select-none"
       }
     >
       <SocialPlatformIcon
@@ -47,7 +47,7 @@ export function SocialLinkItem({
         className="h-4 w-4 shrink-0 opacity-70"
       />
       {variant === "pill" ? <span dir="ltr">{social.label}</span> : null}
-      <span className="text-[0.6875rem] text-text-secondary">{soonLabel}</span>
+      <span className="text-[0.6875rem] text-text-muted">{soonLabel}</span>
     </span>
   );
 }

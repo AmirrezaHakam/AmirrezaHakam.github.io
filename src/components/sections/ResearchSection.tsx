@@ -41,7 +41,7 @@ export function ResearchSection({
               >
                 <div className="border-s-2 border-accent-primary ps-5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-xs font-semibold text-accent-primary">
+                    <span className="text-xs font-semibold text-text-muted">
                       {item.kind}
                     </span>
                     <span

@@ -76,7 +76,7 @@ export function Hero({ locale, hero, stats, socials }: HeroProps) {
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <a
               href={hero.primaryCta.href}
-              className="inline-flex h-11 items-center justify-center rounded-md bg-accent-primary px-6 text-sm font-semibold text-text-primary transition-colors hover:bg-prussian-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-accent-primary bg-surface-active px-6 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {hero.primaryCta.label}
             </a>
@@ -108,8 +108,8 @@ export function Hero({ locale, hero, stats, socials }: HeroProps) {
               <Image
                 src={hero.portrait.src}
                 alt={hero.portrait.alt}
-                width={768}
-                height={960}
+                width={1728}
+                height={2304}
                 priority
                 className="hero-portrait-mask h-auto w-full object-cover select-none"
               />
@@ -122,7 +122,7 @@ export function Hero({ locale, hero, stats, socials }: HeroProps) {
             <div className="absolute end-1.5 top-3 max-w-[46%] rounded-md border border-border-subtle/60 bg-canvas-deep/85 px-3 py-2 text-start backdrop-blur-md sm:end-2 sm:top-6 sm:px-3.5 sm:py-2.5">
               <p
                 dir="ltr"
-                className="text-sm font-bold text-accent-primary sm:text-base"
+                className="text-sm font-bold text-text-primary sm:text-base"
               >
                 {yearsStat.value}
               </p>
@@ -134,7 +134,7 @@ export function Hero({ locale, hero, stats, socials }: HeroProps) {
             <div className="absolute start-1.5 bottom-3 max-w-[48%] rounded-md border border-border-subtle/60 bg-canvas-deep/85 px-3 py-2 text-start backdrop-blur-md sm:start-2 sm:bottom-6 sm:px-3.5 sm:py-2.5">
               <p
                 dir="ltr"
-                className="text-sm font-bold text-accent-primary sm:text-base"
+                className="text-sm font-bold text-text-primary sm:text-base"
               >
                 {projectsStat.value}
               </p>

@@ -36,7 +36,7 @@ export function AboutAndSkills({ locale, about, skills }: AboutAndSkillsProps) {
             <ol className="mt-4 space-y-5 border-s-2 border-border-subtle/70 ps-5">
               {about.education.map((item) => (
                 <li key={item.id} className="min-w-0">
-                  <p className="text-xs font-semibold text-accent-primary">
+                  <p className="text-xs font-semibold text-text-muted">
                     {item.period}
                   </p>
                   <p className="mt-0.5 text-sm font-bold text-text-primary sm:text-base">
@@ -74,7 +74,7 @@ export function AboutAndSkills({ locale, about, skills }: AboutAndSkillsProps) {
                     <h3 className="text-base font-bold text-text-primary">
                       {group.title}
                     </h3>
-                    <span className="text-xs font-medium text-text-secondary">
+                    <span className="text-xs font-medium text-text-muted">
                       {proficiency.tier} ·{" "}
                       <span dir="ltr">{proficiency.percent}%</span>
                     </span>
