@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify (placeholder)
+        # TODO: Replace with setup plus the lint, typecheck, test, and build
+        # commands recorded in AGENTS.md.
+        run: |
+          echo "TODO: replace this placeholder with lint, typecheck, and test commands."

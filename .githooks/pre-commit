@@ -1,0 +1,24 @@
+#!/bin/sh
+# Pre-commit hook: lint and fast tests.
+# Keep this file LF-only so it runs in Git Bash on Windows, macOS, and Linux.
+set -e
+
+printf '%s\n' '[pre-commit] Running lint and fast tests...'
+
+# TODO: Replace this no-op placeholder with your repo's lint + fast test command.
+# Pick one example, uncomment it, and delete the placeholder comments below.
+#
+# Next.js:
+#   npm run lint && npm test
+#
+# Python / PyTorch:
+#   ruff check . && pytest -q
+#
+# Kotlin Multiplatform / Android:
+#   ./gradlew testDebugUnitTest
+#
+# Keep this hook fast (seconds, not minutes); CI runs the full suite.
+
+# No-op placeholder so fresh copies pass until the command above is configured.
+
+printf '%s\n' '[pre-commit] Passed.'
