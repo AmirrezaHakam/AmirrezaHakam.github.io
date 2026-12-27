@@ -201,18 +201,19 @@ describe("Bilingual Portfolio Content Contract (EN / FA)", () => {
     }
   });
 
-  it("prevents broken navigation on placeholder social links", () => {
-    for (const dict of [en, fa]) {
-      const github = dict.contact.socials.find((s) => s.id === "github");
-      assert.ok(github);
-      assert.equal(github.isPlaceholder, false);
-      assert.equal(github.href, "https://github.com/AmirrezaHakam");
+  it("configures active external URLs for all social links", () => {
+    const expectedSocialUrls = {
+      github: "https://github.com/AmirrezaHakam",
+      linkedin: "https://www.linkedin.com/in/amirreza-hakam-950b3a247",
+      telegram: "https://t.me/amirhakam",
+    } as const;
 
-      for (const placeholderId of ["linkedin", "telegram"] as const) {
-        const item = dict.contact.socials.find((s) => s.id === placeholderId);
-        assert.ok(item);
-        assert.equal(item.isPlaceholder, true);
-        assert.equal(item.href, null);
+    for (const dict of [en, fa]) {
+      for (const [id, expectedHref] of Object.entries(expectedSocialUrls)) {
+        const item = dict.contact.socials.find((s) => s.id === id);
+        assert.ok(item, `Missing social link for ${id}`);
+        assert.equal(item.isPlaceholder, false);
+        assert.equal(item.href, expectedHref);
       }
     }
   });

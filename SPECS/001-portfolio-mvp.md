@@ -110,8 +110,8 @@ Deliver a fast, accessible, dark-first bilingual (EN LTR / FA RTL) personal port
 - **Location:** `Tehran, Iran / Remote`
 - **Social Links:**
   - GitHub: `https://github.com/AmirrezaHakam`
-  - LinkedIn: `placeholder` (marked clearly until final URL is supplied)
-  - Telegram: `placeholder` (marked clearly until final URL is supplied)
+  - LinkedIn: `https://www.linkedin.com/in/amirreza-hakam-950b3a247`
+  - Telegram: `https://t.me/amirhakam`
 - **Privacy invariant:** No phone number displayed anywhere publicly.
 
 ## Module Boundaries & Architecture
