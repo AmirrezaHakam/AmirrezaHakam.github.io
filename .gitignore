@@ -10,6 +10,9 @@ __pycache__/
 
 # Dependencies and build output
 node_modules/
+.next/
+out/
+*.tsbuildinfo
 .gradle/
 
 # OS noise
