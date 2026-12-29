@@ -27,7 +27,7 @@ const vazirmatn = Vazirmatn({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://amirreza-portfolio.pages.dev";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://amirrezahakam.github.io";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
